@@ -29,8 +29,11 @@
 ```bash
 npm i -g @larksuite/cli
 lark-cli auth login --domain docs,wiki,markdown,drive --recommend
+lark-cli auth login --scope "docx:document:readonly"
 lark-cli auth status
 ```
+
+如果发布成功但回读校验提示缺少 `docx:document:readonly`，单独运行上面的第二条授权命令补权限。
 
 插件设置里有「检查 lark-cli 状态」按钮。
 
