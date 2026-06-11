@@ -1,7 +1,7 @@
 {
   "id": "feishu-doc-publisher",
   "name": "飞书云文档发布",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minAppVersion": "1.4.0",
   "description": "把当前 Obsidian Markdown 文件一键发布到飞书云文档，支持新建、覆盖更新、回写链接和回读校验。",
   "author": "gongzeyi",

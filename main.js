@@ -11,7 +11,7 @@ const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
 
-const PLUGIN_VERSION = "0.1.1";
+const PLUGIN_VERSION = "0.1.2";
 const NODE_22_BIN = "/opt/homebrew/opt/node@22/bin";
 const IMAGE_EXTS = new Set([".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"]);
 const UNSUPPORTED_IMAGE_EXTS = new Set([".svg", ".tif", ".tiff", ".heic", ".heif"]);
