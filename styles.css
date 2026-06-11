@@ -1,0 +1,9 @@
+.feishu-doc-publisher-status {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.feishu-doc-publisher-warning {
+  color: var(--text-warning);
+}
