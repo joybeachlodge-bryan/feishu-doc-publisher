@@ -4,7 +4,6 @@ const {
   Setting,
   Notice,
   TFile,
-  getFrontMatterInfo,
 } = require("obsidian");
 const { execFile, execSync } = require("child_process");
 const fs = require("fs");
@@ -12,7 +11,7 @@ const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
 
-const PLUGIN_VERSION = "0.1.0";
+const PLUGIN_VERSION = "0.1.1";
 const NODE_22_BIN = "/opt/homebrew/opt/node@22/bin";
 const IMAGE_EXTS = new Set([".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"]);
 const UNSUPPORTED_IMAGE_EXTS = new Set([".svg", ".tif", ".tiff", ".heic", ".heif"]);
@@ -407,11 +406,11 @@ class FeishuDocPublisherPlugin extends Plugin {
   }
 
   splitFrontmatter(raw) {
-    const info = getFrontMatterInfo(raw);
-    if (!info.exists) return { body: raw, frontmatter: {} };
+    const match = String(raw || "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+    if (!match) return { body: raw, frontmatter: {} };
     let frontmatter = {};
     try {
-      const text = raw.slice(info.start.offset + 3, info.end.offset - 3);
+      const text = match[1];
       for (const line of text.split("\n")) {
         const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
         if (match) {
@@ -421,7 +420,7 @@ class FeishuDocPublisherPlugin extends Plugin {
     } catch (_) {
       frontmatter = {};
     }
-    return { body: raw.slice(info.contentStart), frontmatter };
+    return { body: raw.slice(match[0].length), frontmatter };
   }
 
   getCachedFrontmatter(file) {
